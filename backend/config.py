@@ -7,8 +7,6 @@ BASE_DIR = Path(__file__).resolve().parent
 load_dotenv(BASE_DIR / ".env")
 
 MONGO_URI = os.getenv("MONGO_URI", "").strip()
-if not MONGO_URI:
-    raise RuntimeError("MONGO_URI is missing in .env")
 
 MONGO_DB_NAME = os.getenv("MONGO_DB_NAME", "ngo_db")
 

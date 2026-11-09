@@ -28,6 +28,7 @@ pnpm-debug.log*
 # Local runtime artifacts
 backend/qr/
 backend/product_images/
+backend/authenticity_data/
 
 # OS/editor
 .DS_Store

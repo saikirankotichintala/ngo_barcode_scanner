@@ -10,6 +10,9 @@ def get_db():
     global _client, _db
 
     if _db is None:
+        if not MONGO_URI:
+            from pymongo.errors import ConfigurationError
+            raise ConfigurationError("Set MONGO_URI to use the legacy product database")
         _client = MongoClient(
             MONGO_URI,
             serverSelectionTimeoutMS=5000,

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { getUserRole, ROLE_ROUTES, setSession } from "../lib/auth";
 
 const USER_CREDENTIALS = {
@@ -47,6 +47,7 @@ export default function LoginPage() {
           }}
         />
         <h1>Amarswaroop Foundation</h1>
+        <p><Link to="/authenticity">Open offline patch authenticity prototype</Link></p>
         <p className="subtitle">QR Product Tracking System</p>
 
         <form className="stack" onSubmit={handleSubmit}>

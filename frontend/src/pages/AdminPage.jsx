@@ -24,6 +24,9 @@ export default function AdminPage() {
         <p className="subtitle">Choose what you want to manage</p>
 
         <div className="nav-grid">
+          <button type="button" onClick={() => navigate("/authenticity")}>
+            Patch Authenticity Prototype
+          </button>
           <button type="button" onClick={() => navigate("/employee")}>
             Employee Registration
           </button>

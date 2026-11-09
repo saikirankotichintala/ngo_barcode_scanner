@@ -8,6 +8,7 @@ import ProductDetailsPage from "./pages/ProductDetailsPage";
 import ProductPage from "./pages/ProductPage";
 import TeamPage from "./pages/TeamPage";
 import TraceabilityPage from "./pages/TraceabilityPage";
+import AuthenticityPage from "./pages/AuthenticityPage";
 
 function ProtectedRoute({ roles, children }) {
   const role = getUserRole();
@@ -26,6 +27,7 @@ function ProtectedRoute({ roles, children }) {
 export default function App() {
   return (
     <Routes>
+      <Route path="/authenticity" element={<AuthenticityPage />} />
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="/login" element={<LoginPage />} />
       <Route

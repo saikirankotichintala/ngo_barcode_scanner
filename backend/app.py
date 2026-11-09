@@ -2,16 +2,14 @@ import os
 from flask import Flask, jsonify
 from flask_cors import CORS
 from pymongo.errors import PyMongoError
-from bag import bag_bp
-from employee import employee_bp
-from gemini import gemini_bp
 from helpers import clean_text, parse_bool
-from product import product_bp
+from authenticity import authenticity_bp
 
 
 def create_app():
     app = Flask(__name__)
     CORS(app)
+    app.config["MAX_CONTENT_LENGTH"] = 24 * 1024 * 1024
 
     @app.route("/", methods=["GET"])
     def home():
@@ -36,10 +34,16 @@ def create_app():
             503,
         )
 
-    app.register_blueprint(employee_bp)
-    app.register_blueprint(gemini_bp)
-    app.register_blueprint(product_bp)
-    app.register_blueprint(bag_bp)
+    app.register_blueprint(authenticity_bp)
+    if not parse_bool(os.getenv("AUTHENTICITY_ONLY"), False):
+        from bag import bag_bp
+        from employee import employee_bp
+        from gemini import gemini_bp
+        from product import product_bp
+        app.register_blueprint(employee_bp)
+        app.register_blueprint(gemini_bp)
+        app.register_blueprint(product_bp)
+        app.register_blueprint(bag_bp)
     return app
 
 

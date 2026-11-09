@@ -17,6 +17,8 @@ Each bag is connected to the people who made it through a simple QR scan.
 
 # NGO QR Code Scanner
 
+The offline patch authenticity prototype specified in the patent draft is implemented at `/#/authenticity`. See [PROTOTYPE.md](PROTOTYPE.md) for local setup, the full demonstration workflow, tests, and accuracy boundaries. It runs independently with SQLite and does not require MongoDB.
+
 A full-stack product-tracking system built for NGOs to increase transparency and impact storytelling. Each product (bag) gets a unique QR code that links to the maker(s), materials, images and an AI-enhanced story.
 
 ## Highlights
